@@ -2,7 +2,7 @@
 
 ## What This Project Does
 
-Personal Emacs configuration for macOS, forked from [emacs-bedrock](https://sr.ht/~ashton314/emacs-bedrock/) and extended with custom additions. This is the user's `~/.emacs.d` directory, managed as a git repo at `~/repos/emacs-d`. It configures Emacs 29+ with tree-sitter, Eglot LSP, and a modern completion stack.
+Personal Emacs configuration, forked from [emacs-bedrock](https://sr.ht/~ashton314/emacs-bedrock/) and extended with custom additions. It is OS-agnostic: the same config is used on macOS and Linux, so do not add platform-specific assumptions. This is the user's `~/.emacs.d` directory, managed as a git repo (deployed either as the directory itself or as a symlink to a checkout elsewhere). It configures Emacs 29+ with tree-sitter, Eglot LSP, and a modern completion stack.
 
 ## Tech Stack
 
