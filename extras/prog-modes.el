@@ -48,8 +48,17 @@
                      "pylsp"
                      ("ruff"  "server"))))))
 
-(use-package ruff-format
+(use-package reformatter
   :ensure t
+  :demand t
+  :config
+  (reformatter-define ruff-format
+    :program "ruff"
+    :args (list "format" "--stdin-filename" (or (buffer-file-name) input-file))
+    :lighter " RuffFmt"
+    ;; Generated defcustoms need a declared group; python's is right here and
+    ;; saves defining one just for this.
+    :group 'python)
   :hook (python-mode . ruff-format-on-save-mode))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
