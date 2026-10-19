@@ -16,6 +16,7 @@
 ################
 local-init.el
 extras/local.el
+/local-lisp/
 
 ##########
 # Extras #

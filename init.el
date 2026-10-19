@@ -227,6 +227,13 @@
 ;;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
+;; Machine-local elisp libraries (gitignored), including subdirectories. Added
+;; before local-init.el so it can require them.
+(let ((default-directory (locate-user-emacs-file "local-lisp/")))
+  (when (file-directory-p default-directory)
+    (add-to-list 'load-path default-directory)
+    (normal-top-level-add-subdirs-to-load-path)))
+
 ;; Load local customizations
 (load (expand-file-name "local-init.el" user-emacs-directory) t)
 
