@@ -8,7 +8,6 @@
 
 ;; Startup speed, annoyance suppression
 (setopt gc-cons-threshold 10000000)
-(setopt warning-suppress-log-types '((comp) (bytecomp)))
 (setopt native-comp-async-report-warnings-errors 'silent)
 
 ;; Silence stupid startup message

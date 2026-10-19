@@ -58,11 +58,13 @@
 
 (setopt display-time-default-load-average nil) ; this information is useless for most
 
-;; Suppress warnings we can do nothing about. The python and combobulate
-;; tree-sitter font-lock rules regularly disagree with whatever grammar version
-;; happens to be installed, so the mismatch warning is pure noise. Warnings are
-;; still logged to *Warnings*, just not popped up.
-(setopt warning-suppress-types '((treesit-font-lock-rules-mismatch)))
+;; Suppress warnings we can do nothing about: the python and combobulate tree-sitter font-lock rules
+;; regularly disagree with whatever grammar version happens to be installed, and byte/native
+;; compilation of third-party packages is not ours to fix. These are still logged to *Warnings*,
+;; just not popped up.
+(setopt warning-suppress-types '((treesit-font-lock-rules-mismatch)
+                                 (comp)
+                                 (bytecomp)))
 
 ;; Automatically reread from disk if the underlying file changes
 (setopt auto-revert-avoid-polling t)
