@@ -176,6 +176,8 @@ what `xterm--init-activate-set-selection' would have enabled."
 
 ;; completion config
 (use-package emacs
+  ;; Don't flash a preview on every keystroke while typing fast.
+  :custom (completion-preview-idle-delay 0.2)
   :config (global-completion-preview-mode)
   :bind
   (:map completion-preview-active-mode-map
