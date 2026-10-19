@@ -225,7 +225,6 @@
 
 (use-package combobulate
   :ensure t
-  :vc (:url "https://github.com/mickeynp/combobulate")
   :hook ((prog-mode . combobulate-mode)))
 
 
