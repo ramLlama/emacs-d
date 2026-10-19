@@ -1,3 +1,5 @@
+;;; gptel-rewrite.el --- Context-aware gptel rewrite directive -*- lexical-binding: t; -*-
+
 ;; taken from https://paste.karthinks.com/67b98a11-gptel-rewrite-with-context.html
 
 ;; An illustrative example of constructing a gptel directive for rewriting text

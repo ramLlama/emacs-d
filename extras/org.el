@@ -1,4 +1,4 @@
-;;; Emacs Bedrock
+;;; Emacs Bedrock -*- lexical-binding: t; -*-
 ;;;
 ;;; Extra config: Org-mode starter config
 

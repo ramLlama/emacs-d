@@ -1,3 +1,5 @@
+;;; init.el --- Main Emacs configuration -*- lexical-binding: t; -*-
+
 ;;; Contents:
 ;;;
 ;;;  - Basic settings

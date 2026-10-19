@@ -1,4 +1,4 @@
-;;; Ram's Customizations
+;;; Ram's Customizations -*- lexical-binding: t; -*-
 ;;;
 ;;; Extra config: Prog modes
 
