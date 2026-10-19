@@ -35,10 +35,11 @@
 (use-package python
   :ensure t
   :after eglot
+  :custom
+  (python-indent-offset 4)
+  (python-indent-guess-indent-offset nil)
+  (python-indent-guess-indent-offset-verbose nil)
   :config
-  (setopt python-indent-offset 4
-          python-indent-guess-indent-offset nil
-          python-indent-guess-indent-offset-verbose nil)
   (add-to-list 'eglot-server-programs
                `((python-mode python-ts-mode) .
                  ,(eglot-alternatives
