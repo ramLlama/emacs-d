@@ -128,10 +128,26 @@
 (use-package embark-consult
   :ensure t)
 
-;; cross-terminal/ssh/tmux/host clipboard
-(use-package clipetty
-  :ensure t
-  :hook (after-init . global-clipetty-mode))
+;; Cross-terminal/ssh/tmux/host clipboard. Emacs 29+ speaks OSC 52 natively, but the capability has
+;; to be detected, and tmux breaks detection: `terminal-init-tmux' hands xterm only
+;; `xterm-tmux-extra-capabilities' (modifyOtherKeys) and skips the `check' query, and when tmux
+;; passes a TERM like xterm-ghostty straight through, the XTVERSION/primary-DA replies that query
+;; relies on are masked anyway. Under tmux, assert the capability instead of probing for it.
+;;
+;; Required up front rather than left to terminal init, which only pulls xterm.el in for an
+;; xterm-ish TERM. `tty-setup-hook' runs after the init file, so the hook below still fires for the
+;; initial terminal.
+(require 'term/xterm)
+
+(defun ramllama/force-osc52-copy ()
+  "Enable OSC 52 clipboard writes on the current terminal under tmux.
+tmux cannot be detected by the usual terminal capability queries, so force on
+what `xterm--init-activate-set-selection' would have enabled."
+  (when (getenv "TMUX")
+    (xterm--init-activate-set-selection)))
+
+(use-package emacs
+  :hook (tty-setup . ramllama/force-osc52-copy))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;
