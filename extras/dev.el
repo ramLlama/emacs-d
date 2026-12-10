@@ -292,9 +292,8 @@
     :if (and (boundp 'ramllama/enable-agent-shell) ramllama/enable-agent-shell)
     :ensure t
     :custom
-    (agent-shell-anthropic-claude-command '("claude-agent-acp"))  ;; `claude-code-acp` got moved, so need to remap
-    (agent-shell-session-strategy 'prompt)  ;; support session resumption
-    (agent-shell-prefer-viewport-interaction t))  ;; viewport is better for plan-edit-do sessions
+    (agent-shell-preferred-agent-config 'claude-code)
+    (agent-shell-session-strategy 'prompt))  ;; support session resumption
 
 (use-package monet
   ;; this is my package, so check if I want to use my local branch
