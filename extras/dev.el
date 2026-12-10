@@ -293,7 +293,16 @@
     :ensure t
     :custom
     (agent-shell-preferred-agent-config 'claude-code)
-    (agent-shell-session-strategy 'prompt))  ;; support session resumption
+    ;; shell-maker (agent-shell's base) keeps prompt history here
+    (shell-maker-root-path (ramllama/local-dir "shell-maker"))
+    (agent-shell-session-strategy 'prompt)  ;; support session resumption
+    (agent-shell-session-restore-verbosity 'last)
+    ;; Hide the header/mode-line busy animation; the prompt's own indicator
+    ;; (`agent-shell-prompt-busy-frames') still shows.
+    (agent-shell-busy-indicator-frames nil)
+    ;; RET mid-turn steers; M-RET queues instead
+    (agent-shell-busy-submit-default-function #'agent-shell-busy-submit-steer)
+    (agent-shell-busy-submit-override-function #'agent-shell-busy-submit-queue))
 
 (use-package monet
   ;; this is my package, so check if I want to use my local branch
