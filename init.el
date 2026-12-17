@@ -23,9 +23,9 @@
 ;;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-(defun ramllama/local-dir (name)
-  "Returns or creates a local directory in a known location in the emacs directory."
-  (locate-user-emacs-file (concat ".local/" name)))
+(defun ramllama/cache-dir (name)
+  "Return the path of NAME under `.cache/' in the Emacs directory."
+  (locate-user-emacs-file (concat ".cache/" name)))
 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

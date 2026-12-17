@@ -288,13 +288,28 @@
   :ensure t
   :config (gptel-agent-update))         ;Read files from agents directories
 
+(defun ramllama/agent-shell-dot-subdir (subdir)
+  "Return agent-shell's SUBDIR for the current project under `.cache/agent-shell/'.
+
+Keeps transcripts, screenshots and worktrees out of the repo.  Each project
+gets a directory named after its path, e.g. /home/ram/repos/foo becomes
+home-ram-repos-foo."
+  (file-name-concat (ramllama/cache-dir "agent-shell")
+                    (string-trim (replace-regexp-in-string
+                                  "[^[:alnum:]._-]+" "-"
+                                  (directory-file-name (expand-file-name (agent-shell-cwd))))
+                                 "-+" "-+")
+                    subdir))
+
 (use-package agent-shell
     :if (and (boundp 'ramllama/enable-agent-shell) ramllama/enable-agent-shell)
     :ensure t
     :custom
     (agent-shell-preferred-agent-config 'claude-code)
+    ;; Per-project data (transcripts, screenshots, worktrees) outside the repo
+    (agent-shell-dot-subdir-function #'ramllama/agent-shell-dot-subdir)
     ;; shell-maker (agent-shell's base) keeps prompt history here
-    (shell-maker-root-path (ramllama/local-dir "shell-maker"))
+    (shell-maker-root-path (ramllama/cache-dir "shell-maker"))
     (agent-shell-session-strategy 'prompt)  ;; support session resumption
     (agent-shell-session-restore-verbosity 'last)
     ;; Hide the header/mode-line busy animation; the prompt's own indicator

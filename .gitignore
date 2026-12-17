@@ -24,6 +24,5 @@ extras/local.el
 tree-sitter/
 auto-saves/
 backup/
-.local/
 %backup%~
 tramp

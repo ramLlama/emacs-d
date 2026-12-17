@@ -34,7 +34,7 @@ emacs-d/
   eln-cache/             # (gitignored) Native-compiled elisp cache
   backup/                # (gitignored) Emacs backup files
   auto-saves/            # (gitignored) Emacs autosave files
-  .local/                # (gitignored) Local data dirs (eglot-java cache, etc.)
+  .cache/                # (gitignored) Tool data dirs (eglot-java, agent-shell, shell-maker, copilot)
 ```
 
 ## Load Order
@@ -71,9 +71,9 @@ In `dev.el`, all major modes for supported languages are remapped to their `-ts-
 
 Several languages list `"rass"` as the first-priority LSP server alternative (e.g., `("rass" "python")`, `("rass" "typescript")`). This appears to be a custom/personal LSP wrapper. If it is not available, Eglot falls back to the next alternative in the `eglot-alternatives` list.
 
-### Helper: ramllama/local-dir
+### Helper: ramllama/cache-dir
 
-`(ramllama/local-dir NAME)` returns a path under `~/.emacs.d/.local/NAME`, creating it if needed. Used to keep tool-specific data out of the main config directory.
+`(ramllama/cache-dir NAME)` returns the path `~/.emacs.d/.cache/NAME`. Used to keep tool-specific data out of the main config directory.
 
 ## Development Workflow
 

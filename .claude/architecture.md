@@ -14,7 +14,7 @@ early-init.el
   v
 init.el
   - Version guard (Emacs 29+)
-  - Define ramllama/local-dir helper
+  - Define ramllama/cache-dir helper
   - Package archives: add MELPA, allow built-in upgrades
   - Basic settings: auto-revert, savehist, ace-window, windmove
   - Completion settings (basic style, before Orderless overrides it)
